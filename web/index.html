@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141517">
+<meta name="description" content="AIRSYNTH is a gesture-controlled virtual instrument and loop recorder.">
+<title>AIRSYNTH | Gesture Instrument</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22h4l4-13 6 18 6-18 4 13h4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg><span class="logo">AIRSYNTH</span><span class="product-type">Gesture instrument</span></div>
+  <span class="version">v1.1</span>
+</header>
+<main class="shell">
+  <section class="intro">
+    <div><h1>Performance workspace</h1><p>Pinch to play. Move horizontally for pitch and vertically for expression.</p></div>
+    <div class="intro-actions">
+      <button id="camera" class="primary">Start camera</button>
+      <button id="demo" class="secondary">Practice mode</button>
+      <button id="panic" class="secondary stop">Stop all sound</button>
+    </div>
+  </section>
+  <section class="workspace">
+    <div class="maincol">
+      <article class="panel stage-panel">
+        <div class="panel-top stage-top"><h2>Camera &amp; performance</h2><span id="status" class="badge"><b></b> READY</span></div>
+        <div class="stage" id="stage"><video id="video" playsinline muted hidden></video><canvas id="canvas" aria-label="Live hand tracking and virtual strings"></canvas><div id="idle" class="idle"><strong id="idle-title">Camera offline</strong><span id="idle-detail">Start the camera or use the practice pads.</span></div><div class="hud"><span> <b id="fps">–</b> FPS</span><span><b id="hands">0</b> HANDS</span><span><b id="latency">–</b> MS INFERENCE</span></div><div class="stage-caption">HAND TRACKING</div></div>
+
+        <div class="stage-tools">
+          <span class="tool-label">Camera view</span>
+          <label class="switchrow"><input type="checkbox" id="mirror" checked><span>Mirror camera</span></label>
+          <label class="switchrow"><input type="checkbox" id="skeleton" checked><span>Show hand skeleton</span></label>
+        </div>
+        <div class="note-strip"><div><span class="muted-label">VOICE 01</span><strong id="voice0">—</strong><span id="gesture0">Waiting</span></div><div class="meter"><div id="meter-bar"></div></div><div class="rightvoice"><span class="muted-label">VOICE 02</span><strong id="voice1">—</strong><span id="gesture1">Waiting</span></div></div>
+<div class="keyboard-head"><span>Practice pads</span><span>Tap or use keys <kbd>A</kbd>–<kbd>L</kbd></span></div><div id="keys" class="keys" aria-label="Virtual note pads"></div>
+      </article>
+      
+    </div>
+    <aside class="sidecol">
+      <article class="panel log-panel"><div class="panel-top"><div><h2>Session log</h2><p>Live notes, gestures and system events.</p></div></div><div class="log-bar"><select id="filter" aria-label="Filter log"><option value="all">All events</option><option value="note">Notes</option><option value="gesture">Gestures</option><option value="system">System</option><option value="loop">Loop</option></select><button id="export-log" class="icon-button" title="Download CSV" aria-label="Download log CSV">↓ CSV</button><button id="clear-log" class="icon-button" title="Clear log">Clear</button></div><div id="log" class="log" role="log" aria-live="off"></div><div class="log-footer"><span id="event-count">0 events</span><span>LOCAL SESSION</span></div></article>
+      <article class="panel loop-panel"><div class="panel-top"><div><h2>Loop recorder</h2><p>Record and replay a performance (up to 60 seconds).</p></div><span class="badge" id="loop-status"><b></b> EMPTY</span></div><div class="timeline" id="timeline" aria-label="Recorded loop timeline"><div class="timeline-grid"></div><div id="loop-notes"></div><div id="playhead"></div><div id="loop-empty">No recording yet. Press Record and play some notes.</div></div><div class="loop-controls"><button id="record" class="secondary record"><span>●</span> Record</button><button id="play" class="secondary" disabled>▶ Play loop</button><button id="clear-loop" class="tertiary" disabled>Clear</button><span id="loop-duration">0.0s · 0 notes</span></div><div class="toggleline"><label><input type="checkbox" id="gesture-record"> <span>Hands-free recording</span></label><span>Hold both fists for 1 second to start / stop.</span></div></article>
+      <article class="panel help">
+        <div class="panel-top"><h2>Playing guide</h2></div>
+        <dl><dt>Play</dt><dd>Touch your thumb and index finger together to start a note. Separate them to release it.</dd>
+        <dt>Control</dt><dd>Move left or right to change notes; move up or down to change expression.</dd>
+        <dt>Record</dt><dd>Press Record, play a phrase, then stop and play the loop. Use the optional two-fist gesture to toggle recording.</dd></dl>
+        <p class="tip">Keep your hands within the frame and use good lighting. Practice mode supports mouse, touch and keyboard.</p>
+      </article>
+    </aside>
+  </section>
+</main>
+<footer><span>AIRSYNTH · v1.1</span><span>A Project by NaRa</span></footer>
+<script>if(location.protocol==='file:'){const n=document.querySelector('.intro-actions');n.querySelectorAll('button').forEach(b=>b.disabled=true);const p=document.createElement('p');p.className='launch-warning';p.textContent='Run start_windows.bat (Windows) or launch_local.py to load the local instrument.';n.append(p);}</script>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
