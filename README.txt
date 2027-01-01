@@ -1,4 +1,4 @@
-AIRSYNTH v1.1 - Local edition
+AIRSYNTH v1.1 
 =============================
 
 Windows (64-bit / x64)
