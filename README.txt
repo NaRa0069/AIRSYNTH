@@ -2,14 +2,13 @@ AIRSYNTH v1.1 - Local edition
 =============================
 
 Windows (64-bit / x64)
-1. Extract the complete ZIP, e.g. D:\Projects\AIRSYNTH.
-2. Double-click start_windows.bat. Keep the launcher window open.
-3. Open the local page in Chrome or Edge with hardware acceleration enabled.
-4. Click Start camera and allow camera access. Pinch thumb and index
+1. Double-click start_windows.bat. Keep the launcher window open.
+2. Open the local page in Chrome or Edge with hardware acceleration enabled.
+3. Click Start camera and allow camera access. Pinch thumb and index
    together to play. Move horizontally for pitch and vertically for expression.
-5. Alternatively choose Practice mode, play the on-screen pads, use
+4. Alternatively, choose Practice mode, play the on-screen pads, use
    A S D F G H J K L, or hold and drag on the stage.
-6. Close the launcher or press Ctrl+C to stop the server.
+5. Close the launcher or press Ctrl+C to stop the server.
 
 Version 1.1
 - AIRSYNTH branding and a compact, professional dark/orange workspace.
